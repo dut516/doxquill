@@ -1,0 +1,72 @@
+{
+  "name": "doxquill",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "sukyo",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "repository": { "type": "git", "url": "https://github.com/dut516/doxquill" },
+  "homepage": "https://github.com/dut516/doxquill#readme",
+  "bugs": { "url": "https://github.com/dut516/doxquill/issues" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Snippets", "Programming Languages", "Formatters", "Other"],
+  "keywords": ["doxygen", "doxygen documentation generator", "doxdocgen", "c++", "cpp", "c", "cuda", "comment", "documentation", "javadoc", "docblock", "generate comment", "embedded"],
+  "main": "./dist/extension.js",
+  "l10n": "./l10n",
+  "activationEvents": ["onLanguage:c", "onLanguage:cpp", "onLanguage:cuda", "onLanguage:cuda-cpp"],
+  "contributes": {
+    "commands": [
+      { "command": "doxquill.generate", "title": "%cmd.generate%", "category": "Doxquill" },
+      { "command": "doxquill.syncComment", "title": "%cmd.syncComment%", "category": "Doxquill" },
+      { "command": "doxquill.generateAI", "title": "%cmd.generateAI%", "category": "Doxquill" },
+      { "command": "doxquill.syncFile", "title": "%cmd.syncFile%", "category": "Doxquill" },
+      { "command": "doxquill.report", "title": "%cmd.report%", "category": "Doxquill" },
+      { "command": "doxquill.setApiKey", "title": "%cmd.setApiKey%", "category": "Doxquill" },
+      { "command": "doxquill.clearApiKey", "title": "%cmd.clearApiKey%", "category": "Doxquill" },
+      { "command": "doxquill.enterLicense", "title": "%cmd.enterLicense%", "category": "Doxquill" },
+      { "command": "doxquill.removeLicense", "title": "%cmd.removeLicense%", "category": "Doxquill" },
+      { "command": "doxquill.buyPro", "title": "%cmd.buyPro%", "category": "Doxquill" }
+    ],
+    "keybindings": [
+      { "command": "doxquill.generate", "key": "ctrl+alt+d", "mac": "cmd+alt+d", "when": "editorTextFocus && editorLangId =~ /^(c|cpp|cuda|cuda-cpp)$/" },
+      { "command": "doxquill.syncComment", "key": "ctrl+alt+u", "mac": "cmd+alt+u", "when": "editorTextFocus && editorLangId =~ /^(c|cpp|cuda|cuda-cpp)$/" },
+      { "command": "doxquill.generateAI", "key": "ctrl+alt+shift+d", "mac": "cmd+alt+shift+d", "when": "editorTextFocus && editorLangId =~ /^(c|cpp|cuda|cuda-cpp)$/" }
+    ],
+    "menus": {
+      "editor/context": [
+        { "command": "doxquill.generate", "when": "editorLangId =~ /^(c|cpp|cuda|cuda-cpp)$/", "group": "1_modification@90" },
+        { "command": "doxquill.syncComment", "when": "editorLangId =~ /^(c|cpp|cuda|cuda-cpp)$/", "group": "1_modification@91" },
+        { "command": "doxquill.generateAI", "when": "editorLangId =~ /^(c|cpp|cuda|cuda-cpp)$/", "group": "1_modification@92" }
+      ]
+    },
+    "configuration": {
+      "title": "Doxquill",
+      "properties": {
+        "doxquill.generateOnEnter": { "type": "boolean", "default": true, "description": "%cfg.onEnter%" },
+        "doxquill.tagStyle": { "type": "string", "enum": ["@", "\\"], "default": "@", "description": "%cfg.tagStyle%" },
+        "doxquill.sync.removeStaleEntries": { "type": "string", "enum": ["ask", "always", "never"], "default": "ask", "description": "%cfg.removeStale%" },
+        "doxquill.ai.provider": { "type": "string", "enum": ["anthropic", "ollama"], "default": "anthropic", "description": "%cfg.provider%" },
+        "doxquill.ai.anthropicModel": { "type": "string", "default": "claude-opus-5-5", "description": "%cfg.model%" },
+        "doxquill.ai.ollamaUrl": { "type": "string", "default": "http://localhost:11434", "description": "%cfg.ollamaUrl%" },
+        "doxquill.ai.ollamaModel": { "type": "string", "default": "llama3.1", "description": "%cfg.ollamaModel%" },
+        "doxquill.c.firstLine": { "type": "string", "markdownDescription": "%cfg.compat%" },
+        "doxquill.c.commentPrefix": { "type": "string", "markdownDescription": "%cfg.compat%" },
+        "doxquill.c.lastLine": { "type": "string", "markdownDescription": "%cfg.compat%" },
+        "doxquill.generic.briefTemplate": { "type": "string", "markdownDescription": "%cfg.compat%" },
+        "doxquill.generic.paramTemplate": { "type": "string", "markdownDescription": "%cfg.compat%" },
+        "doxquill.generic.returnTemplate": { "type": "string", "markdownDescription": "%cfg.compat%" },
+        "doxquill.generic.order": { "type": "array", "items": { "type": "string" }, "markdownDescription": "%cfg.compat%" }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/cparse.test.js tests/sync.test.js tests/format.test.js",
+    "test:vscode": "npm run build && node tests/run-vscode.js",
+    "build": "esbuild src/extension.js --bundle --platform=node --target=node18 --format=cjs --external:vscode --outfile=dist/extension.js --minify --legal-comments=external",
+    "vscode:prepublish": "npm run build",
+    "package": "vsce package --no-yarn"
+  },
+  "dependencies": { "@anthropic-ai/sdk": "1.14.0" },
+  "devDependencies": { "@vscode/test-electron": "3.1.0", "@vscode/vsce": "4.1.1", "esbuild": "^0.25.12" }
+}

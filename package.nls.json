@@ -1,0 +1,22 @@
+{
+  "displayName": "Doxquill – Doxygen Documentation Generator for C/C++ (maintained)",
+  "description": "Type /** and press Enter above a C, C++ or CUDA function to get a Doxygen comment with @brief, @param, @tparam and @return. Reads your doxdocgen settings, and keeps comments in sync when parameters change.",
+  "cmd.generate": "Generate Doxygen Comment",
+  "cmd.syncComment": "Update Comment to Match Declaration",
+  "cmd.generateAI": "Write Comment with AI (Pro)",
+  "cmd.syncFile": "Update All Out-of-Date Comments in File (Pro)",
+  "cmd.report": "Report Missing and Out-of-Date Comments",
+  "cmd.setApiKey": "Set Anthropic API Key",
+  "cmd.clearApiKey": "Remove Anthropic API Key",
+  "cmd.enterLicense": "Enter Pro License Key",
+  "cmd.removeLicense": "Remove Pro License Key",
+  "cmd.buyPro": "Get Doxquill Pro",
+  "cfg.onEnter": "Expand the comment when you type /** (or your doxdocgen trigger sequence) and press Enter.",
+  "cfg.tagStyle": "Use @param (Javadoc style) or \\param (Qt style) in new comments, unless your templates say otherwise.",
+  "cfg.removeStale": "When a documented parameter is no longer in the declaration: \"ask\" before removing its entry, remove it \"always\", or \"never\" remove it.",
+  "cfg.provider": "AI provider for Pro features. \"anthropic\" uses your own API key; \"ollama\" uses a model running on your machine.",
+  "cfg.model": "Anthropic model id used for AI comments.",
+  "cfg.ollamaUrl": "Ollama server address.",
+  "cfg.ollamaModel": "Ollama model name.",
+  "cfg.compat": "Same as the `doxdocgen.*` setting of the same name. Your existing `doxdocgen.*` settings are used automatically; set this only to override them."
+}

@@ -1,0 +1,22 @@
+{
+  "displayName": "Doxquill – C/C++ Doxygen 주석 생성기 (유지보수 중)",
+  "description": "C, C++, CUDA 함수 위에서 /** 를 치고 Enter를 누르면 @brief, @param, @tparam, @return이 채워진 Doxygen 주석이 생깁니다. doxdocgen 설정을 그대로 읽고, 매개변수가 바뀌면 주석도 맞춰 줍니다.",
+  "cmd.generate": "Doxygen 주석 만들기",
+  "cmd.syncComment": "주석을 선언에 맞게 고치기",
+  "cmd.generateAI": "AI로 주석 쓰기 (Pro)",
+  "cmd.syncFile": "파일의 낡은 주석 모두 고치기 (Pro)",
+  "cmd.report": "없거나 낡은 주석 보고서",
+  "cmd.setApiKey": "Anthropic API 키 설정",
+  "cmd.clearApiKey": "Anthropic API 키 지우기",
+  "cmd.enterLicense": "Pro 라이선스 키 입력",
+  "cmd.removeLicense": "Pro 라이선스 키 지우기",
+  "cmd.buyPro": "Doxquill Pro 구매",
+  "cfg.onEnter": "/** (또는 doxdocgen 트리거)를 치고 Enter를 누르면 주석을 펼칩니다.",
+  "cfg.tagStyle": "새 주석에 @param(Javadoc 방식) 또는 \\param(Qt 방식)을 씁니다. 템플릿 설정이 있으면 그쪽이 우선입니다.",
+  "cfg.removeStale": "선언에서 사라진 매개변수의 설명: \"ask\"는 지우기 전에 묻고, \"always\"는 항상 지우고, \"never\"는 지우지 않습니다.",
+  "cfg.provider": "Pro 기능의 AI. \"anthropic\"은 내 API 키, \"ollama\"는 내 컴퓨터의 모델을 씁니다.",
+  "cfg.model": "AI 주석에 쓸 Anthropic 모델 ID.",
+  "cfg.ollamaUrl": "Ollama 서버 주소.",
+  "cfg.ollamaModel": "Ollama 모델 이름.",
+  "cfg.compat": "같은 이름의 `doxdocgen.*` 설정과 같습니다. 기존 `doxdocgen.*` 설정은 자동으로 쓰이며, 덮어쓰고 싶을 때만 설정하세요."
+}
