@@ -1,6 +1,6 @@
 {
-  "displayName": "Doxquill – Doxygen Documentation Generator for C/C++ (maintained)",
-  "description": "Type /** and press Enter above a C, C++ or CUDA function to get a Doxygen comment with @brief, @param, @tparam and @return. Reads your doxdocgen settings, and keeps comments in sync when parameters change.",
+  "displayName": "Doxquill – Doxygen Documentation Generator for C/C++ (doxdocgen-compatible)",
+  "description": "Type /** and press Enter above a C, C++ or CUDA function to get a Doxygen comment with @brief, @param, @tparam and @return. Reads your existing doxdocgen settings, and keeps comments in sync when parameters change.",
   "cmd.generate": "Generate Doxygen Comment",
   "cmd.syncComment": "Update Comment to Match Declaration",
   "cmd.generateAI": "Write Comment with AI (Pro)",

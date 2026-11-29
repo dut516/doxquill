@@ -1,5 +1,5 @@
 {
-  "displayName": "Doxquill – C/C++ Doxygen 주석 생성기 (유지보수 중)",
+  "displayName": "Doxquill – C/C++ Doxygen 주석 생성기 (doxdocgen 호환)",
   "description": "C, C++, CUDA 함수 위에서 /** 를 치고 Enter를 누르면 @brief, @param, @tparam, @return이 채워진 Doxygen 주석이 생깁니다. doxdocgen 설정을 그대로 읽고, 매개변수가 바뀌면 주석도 맞춰 줍니다.",
   "cmd.generate": "Doxygen 주석 만들기",
   "cmd.syncComment": "주석을 선언에 맞게 고치기",

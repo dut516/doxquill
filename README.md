@@ -1,8 +1,14 @@
-# Doxquill – Doxygen Documentation Generator for C/C++ (maintained)
+# Doxquill – Doxygen Comments for C/C++
 
-Type `/**` above a C, C++ or CUDA function and press **Enter**. Doxquill writes the Doxygen comment for you: `@brief`, `@tparam`, `@param` and `@return`, with smart text for constructors, destructors, getters, setters and factory functions.
+Type `/**` above a C, C++ or CUDA function and press **Enter**: `@brief`, `@tparam`, `@param` and `@return` appear, ready to fill in. Change the signature later and the comment follows — your own text is never touched.
 
-**Coming from "Doxygen Documentation Generator" (doxdocgen)?** That extension has 12 million installs but no release since February 2022. Doxquill works the same way, produces the same comments, and **reads your existing `doxdocgen.*` settings automatically** — templates, comment markers, order, smart text, file header. Install, disable the old one, keep typing `/**`.
+![Doxquill: type /** and press Enter, get a Doxygen comment, and keep it in sync when parameters change](images/demo.png)
+
+Free and open source (MIT) · free features run offline · no account · no telemetry · [source and issues](https://github.com/dut516/doxquill)
+
+**Coming from doxdocgen ("Doxygen Documentation Generator")?** Doxquill produces the same comments and **reads your existing `doxdocgen.*` settings as they are** — templates, comment markers, order, smart text, file header. doxdocgen's last release was February 2022; Doxquill is actively released. To switch: install Doxquill, disable doxdocgen, keep typing `/**`.
+
+Listed on the official Doxygen site under [editor add-ons](https://www.doxygen.nl/helpers.html#doc_editoraddons).
 
 ## Free
 
@@ -15,6 +21,8 @@ Type `/**` above a C, C++ or CUDA function and press **Enter**. Doxquill writes 
 - No account, no network, nothing leaves your machine.
 
 ## Pro (one-time $9)
+
+Free covers everyday use. Pro is a one-time license (up to 3 devices) for working on many comments at once; AI runs on your own Anthropic key or a local Ollama model, so there is no AI subscription from us.
 
 - **AI descriptions.** `Ctrl+Alt+Shift+D` fills in the brief and every parameter from the function's code, keeping your comment format. Use your **own Anthropic API key** or a **local model through Ollama** — then your code never leaves your computer.
 - **Update a whole file** — every out-of-date comment at once.
